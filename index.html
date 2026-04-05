@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PinatHub Xploit Script | Premium Key System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #ffffff;
+            --bg: #000000;
+            --card-bg: rgba(10, 10, 10, 0.8);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: #fff;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .vercel-dots {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .glow-button {
+            position: relative;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .glow-button::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: translateX(-100%);
+            transition: 0.5s;
+        }
+        .glow-button:hover::after {
+            transform: translateX(100%);
+        }
+        
+        .step-locked { 
+            opacity: 0.25; 
+            filter: grayscale(1); 
+            pointer-events: none; 
+            user-select: none;
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .loader-spin {
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 selection:bg-white selection:text-black">
+    <div class="fixed inset-0 vercel-dots pointer-events-none"></div>
+    <div class="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+    <main class="relative z-10 w-full max-w-[440px]">
+        <header class="text-center mb-8 animate-float">
+            <div class="inline-block p-1 rounded-3xl bg-gradient-to-b from-white/20 to-transparent mb-4">
+                <img src="https://files.catbox.moe/b8ebir.jpeg" alt="Logo" class="w-20 h-20 rounded-[22px] shadow-2xl border border-white/10">
+            </div>
+            <h1 class="text-3xl font-extrabold tracking-tight italic mb-1">PINATHUB</h1>
+            <p class="text-zinc-500 text-xs font-bold tracking-[0.4em] uppercase">Xploit Script Engine</p>
+        </header>
+
+        <div id="main-card" class="glass-card rounded-[2.5rem] p-8 transition-all duration-500">
+            
+            <!-- VIEW 1: LANDING -->
+            <div id="view-landing" class="space-y-6">
+                <div class="space-y-2">
+                    <h2 class="text-2xl font-bold tracking-tight">Access Gateway</h2>
+                    <p class="text-zinc-400 text-sm leading-relaxed">Securely generate high-privileged keys for your script session. Powered by PinatHub Security.</p>
+                </div>
+                
+                <div class="grid gap-3 py-4">
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.03] border border-white/5">
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-blue-400"></i>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Security</p>
+                            <p class="text-xs font-semibold">Strict Token Verification</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="startProcess()" class="glow-button w-full h-14 bg-white text-black rounded-2xl font-bold flex items-center justify-center gap-3 hover:scale-[1.02] active:scale-95 transition-all">
+                    GENERATE KEY <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- VIEW 2: CHECKPOINTS -->
+            <div id="view-checkpoints" class="hidden space-y-8">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-xl font-bold tracking-tight">Verification</h2>
+                        <p class="text-[10px] text-zinc-500 font-bold tracking-widest uppercase">Required Steps</p>
+                    </div>
+                    <div id="step-counter" class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono font-bold text-zinc-400">
+                        STEP 1/2
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Step 1 -->
+                    <div id="card-step-1" class="p-5 rounded-[1.8rem] bg-white/[0.03] border border-white/10 transition-all relative">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-zinc-800 flex items-center justify-center shrink-0 font-bold text-sm" id="num-1">1</div>
+                            <div class="flex-1">
+                                <h4 class="text-sm font-bold mb-1 italic text-zinc-200">Checkpoint One</h4>
+                                <p class="text-[11px] text-zinc-500 leading-relaxed mb-4">Click link below and complete the ad-process to obtain your session token.</p>
+                                <a id="link-1" href="https://direct-link.net/1368328/C6QuGrs6Dj0E" target="_blank" class="inline-flex items-center gap-2 text-[10px] font-bold text-blue-400 uppercase tracking-widest hover:text-white transition-colors">
+                                    OPEN LINK <i data-lucide="external-link" class="w-3 h-3"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 (Locked) -->
+                    <div id="card-step-2" class="p-5 rounded-[1.8rem] bg-white/[0.03] border border-white/10 step-locked transition-all relative">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-zinc-800 flex items-center justify-center shrink-0 font-bold text-sm" id="num-2">
+                                <i data-lucide="lock" class="w-4 h-4 text-zinc-600"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="text-sm font-bold mb-1 italic text-zinc-200">Final Stage</h4>
+                                <p class="text-[11px] text-zinc-500 leading-relaxed mb-4">Complete the last verification to unlock your script key.</p>
+                                <a id="link-2" href="https://direct-link.net/1368328/C6QuGrs6Dj0E" target="_blank" class="inline-flex items-center gap-2 text-[10px] font-bold text-blue-400 uppercase tracking-widest hover:text-white transition-colors">
+                                    OPEN LINK <i data-lucide="external-link" class="w-3 h-3"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Message -->
+                <div id="error-message" class="hidden p-4 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-start gap-3">
+                    <i data-lucide="shield-alert" class="w-4 h-4 text-red-500 shrink-0 mt-0.5"></i>
+                    <div>
+                        <p class="text-[10px] font-bold text-red-400 uppercase italic mb-1">Access Denied</p>
+                        <p class="text-[9px] text-red-400/80 leading-tight">Invalid or missing Anti-Bypass token. You must complete the link carefully.</p>
+                    </div>
+                </div>
+
+                <button id="btn-verify" onclick="verifyStep()" class="w-full h-14 bg-white/5 border border-white/10 rounded-2xl font-bold text-sm flex items-center justify-center gap-3 hover:bg-white/10 transition-all active:scale-95">
+                    VERIFY AUTH <i data-lucide="refresh-cw" class="w-4 h-4" id="refresh-icon"></i>
+                </button>
+            </div>
+
+            <!-- VIEW 3: SUCCESS -->
+            <div id="view-success" class="hidden text-center space-y-6">
+                <div class="relative inline-block">
+                    <div class="absolute inset-0 bg-green-500 blur-2xl opacity-20 animate-pulse"></div>
+                    <div class="relative w-20 h-20 bg-green-500/10 border border-green-500/20 rounded-[2rem] flex items-center justify-center mx-auto mb-2">
+                        <i data-lucide="check-check" class="w-10 h-10 text-green-500"></i>
+                    </div>
+                </div>
+                
+                <div class="space-y-1">
+                    <h2 class="text-2xl font-black italic tracking-tight">ACCESS GRANTED</h2>
+                    <p class="text-[10px] text-zinc-500 font-bold tracking-[0.3em] uppercase">Encrypted Key Generated</p>
+                </div>
+
+                <div class="bg-black/50 border border-white/5 p-6 rounded-[2rem] relative group cursor-pointer overflow-hidden" onclick="copyKey()">
+                    <div class="absolute inset-0 bg-white/[0.02] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <p class="text-[10px] text-zinc-500 font-bold uppercase tracking-widest mb-3">Your Unique Key</p>
+                    <code id="key-display" class="text-xl font-mono text-white font-black tracking-wider">PINAT-HUB-ID-XXXXX</code>
+                    <div class="mt-4 flex items-center justify-center gap-2 text-zinc-500 group-hover:text-white transition-colors">
+                        <i data-lucide="copy" class="w-3 h-3"></i>
+                        <span class="text-[9px] font-bold uppercase">Click to copy</span>
+                    </div>
+                </div>
+
+                <button onclick="location.reload()" class="text-[10px] font-bold text-zinc-600 hover:text-white uppercase tracking-widest transition-colors">
+                    REFRESH SESSION
+                </button>
+            </div>
+
+        </div>
+
+        <footer class="mt-10 flex flex-col items-center gap-4">
+            <div class="flex items-center gap-6 text-zinc-600">
+                <i data-lucide="shield" class="w-4 h-4"></i>
+                <i data-lucide="cpu" class="w-4 h-4"></i>
+                <i data-lucide="globe" class="w-4 h-4"></i>
+            </div>
+            <p class="text-[9px] font-bold text-zinc-700 tracking-[0.4em] uppercase">© 2024 PINATHUB ECOSYSTEM</p>
+        </footer>
+    </main>
+
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 glass-card px-6 py-3 rounded-full text-[10px] font-bold text-white uppercase tracking-widest flex items-center gap-3 opacity-0 translate-y-10 transition-all duration-500 pointer-events-none">
+        <i data-lucide="clipboard-check" class="w-4 h-4 text-green-500"></i>
+        Key Copied
+    </div>
+
+    <script>
+        lucide.createIcons();
+        let currentStep = 1;
+
+        // TOKEN RAHASIA ANDA
+        const SECRET_ANTI_BYPASS_TOKEN = "669e1807e46ed405c5ece84aec13d5d64fe894a257897a7f19f473975a8e8db8";
+
+        function startProcess() {
+            fadeOutIn('view-landing', 'view-checkpoints');
+        }
+
+        function verifyStep() {
+            const btn = document.getElementById('btn-verify');
+            const icon = document.getElementById('refresh-icon');
+            const error = document.getElementById('error-message');
+            
+            btn.disabled = true;
+            icon.classList.add('loader-spin');
+            error.classList.add('hidden');
+
+            setTimeout(() => {
+                const urlParams = new URLSearchParams(window.location.search);
+                
+                // Mengambil token dari parameter Linkvertise (biasanya lv-token atau token)
+                const userToken = urlParams.get('lv-token') || urlParams.get('token');
+
+                // VALIDASI STRICT: Mencocokkan token di URL dengan SECRET_ANTI_BYPASS_TOKEN
+                if (userToken === SECRET_ANTI_BYPASS_TOKEN) {
+                    if (currentStep === 1) {
+                        currentStep = 2;
+                        unlockStep2();
+                        // Bersihkan URL agar token tidak bisa di-reuse dengan refresh
+                        window.history.replaceState({}, document.title, window.location.pathname);
+                    } else {
+                        const randomId = Math.random().toString(36).substring(2, 8).toUpperCase();
+                        document.getElementById('key-display').innerText = `PINAT-HUB-ID-${randomId}`;
+                        fadeOutIn('view-checkpoints', 'view-success');
+                    }
+                } else {
+                    error.classList.remove('hidden');
+                }
+
+                btn.disabled = false;
+                icon.classList.remove('loader-spin');
+            }, 2000);
+        }
+
+        function unlockStep2() {
+            const card1 = document.getElementById('card-step-1');
+            const num1 = document.getElementById('num-1');
+            card1.classList.add('opacity-50');
+            num1.innerHTML = '<i data-lucide="check" class="w-4 h-4 text-green-500"></i>';
+            document.getElementById('link-1').style.pointerEvents = 'none';
+            document.getElementById('link-1').classList.add('text-zinc-600');
+
+            const card2 = document.getElementById('card-step-2');
+            const num2 = document.getElementById('num-2');
+            card2.classList.remove('step-locked');
+            num2.innerHTML = '2';
+            
+            document.getElementById('step-counter').innerText = `STEP 2/2`;
+            lucide.createIcons();
+        }
+
+        function fadeOutIn(outId, inId) {
+            const outEl = document.getElementById(outId);
+            const inEl = document.getElementById(inId);
+            outEl.style.opacity = '0';
+            outEl.style.transform = 'translateY(-10px)';
+            setTimeout(() => {
+                outEl.classList.add('hidden');
+                inEl.classList.remove('hidden');
+                inEl.style.opacity = '0';
+                inEl.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    inEl.style.opacity = '1';
+                    inEl.style.transform = 'translateY(0)';
+                }, 50);
+            }, 300);
+        }
+
+        function copyKey() {
+            const text = document.getElementById('key-display').innerText;
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0', 'translate-y-10');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-10');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
